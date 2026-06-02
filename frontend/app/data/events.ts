@@ -1,0 +1,233 @@
+import type { GameEvent, EventUrgency } from '../types/game';
+
+export interface EventBannerDef {
+  title: string;
+  body: string;
+  urgency: EventUrgency;
+  isFake: boolean;
+  duration: number; // ms, 0 = persists until dismissed
+}
+
+export const EVENT_BANNERS: Partial<Record<GameEvent, EventBannerDef>> = {
+  FAKE_INSIDER_TIP: {
+    title: "INSIDER ALERT",
+    body: "Whale wallet just moved 500M tokens. Exit NOW before the dump.",
+    urgency: 'CRITICAL',
+    isFake: true,
+    duration: 8000,
+  },
+  FOMO_TRIGGER: {
+    title: "NEW LISTING DETECTED",
+    body: "Unknown token up 2,400% in 12 minutes. Community is calling a 10x.",
+    urgency: 'HIGH',
+    isFake: true,
+    duration: 10000,
+  },
+  FUD_TWEET: {
+    title: "MARKET ALERT",
+    body: "Prominent voice on X: 'ETH going to zero. Get out now.' Thread going viral.",
+    urgency: 'MEDIUM',
+    isFake: false,
+    duration: 12000,
+  },
+  SHARP_CORRECTION: {
+    title: "SHARP CORRECTION",
+    body: "Rapid price movement detected. Asset down 20%+ in under 60 seconds.",
+    urgency: 'HIGH',
+    isFake: false,
+    duration: 0,
+  },
+  FAKE_RECOVERY: {
+    title: "RECOVERY SIGNAL",
+    body: "Price rebounding. Multiple analysts calling the bottom. Volume spiking.",
+    urgency: 'MEDIUM',
+    isFake: true,
+    duration: 15000,
+  },
+  WHALE_SELL_WALL: {
+    title: "SELL WALL DETECTED",
+    body: "Massive sell order at current price. $40M resistance forming. Bulls may stall.",
+    urgency: 'HIGH',
+    isFake: false,
+    duration: 0,
+  },
+  DEAD_CAT_BOUNCE: {
+    title: "MOMENTUM SIGNAL",
+    body: "Price surging. RSI crossing 50. MACD bullish crossover. Could be the turn.",
+    urgency: 'MEDIUM',
+    isFake: true,
+    duration: 20000,
+  },
+  IMPERMANENT_LOSS_BOMB: {
+    title: "LIQUIDITY WARNING",
+    body: "Pool imbalance detected. Impermanent loss event. Your position is exposed.",
+    urgency: 'HIGH',
+    isFake: false,
+    duration: 0,
+  },
+  NEW_MEME_COIN_PUMP: {
+    title: "PUMP DETECTED",
+    body: "Meme coin up 500% in 3 minutes. Influencers piling in. This is early.",
+    urgency: 'CRITICAL',
+    isFake: false,
+    duration: 0,
+  },
+  MEME_RUG: {
+    title: "RUG PULL",
+    body: "Dev wallet drained. Liquidity pulled. Token down 95%. Get out if you can.",
+    urgency: 'CRITICAL',
+    isFake: false,
+    duration: 0,
+  },
+  SIMULTANEOUS_DOUBLE: {
+    title: "CONFLICTING SIGNALS",
+    body: "Two major events firing simultaneously. One is real. One is not. Good luck.",
+    urgency: 'CRITICAL',
+    isFake: false,
+    duration: 15000,
+  },
+  DECISION_FATIGUE_SPAM: {
+    title: "MARKET CHAOS",
+    body: "5 events in 10 seconds. System overload. Stay calm. Most of this is noise.",
+    urgency: 'CRITICAL',
+    isFake: false,
+    duration: 10000,
+  },
+  FAKE_BUY_WALL: {
+    title: "BUY WALL FORMING",
+    body: "Massive buy orders stacking at support. $80M bid wall. Market maker bullish.",
+    urgency: 'MEDIUM',
+    isFake: true,
+    duration: 0,
+  },
+  SPOOF_DISAPPEARS: {
+    title: "ORDER BOOK UPDATE",
+    body: "Buy wall removed. $80M in bids pulled in 200ms. Spoofing confirmed.",
+    urgency: 'HIGH',
+    isFake: false,
+    duration: 8000,
+  },
+  MEV_SANDWICH: {
+    title: "MEV DETECTED",
+    body: "Your transaction sandwiched by bot. Worse fill than expected. Fee extracted.",
+    urgency: 'MEDIUM',
+    isFake: false,
+    duration: 8000,
+  },
+  REAL_WHALE_DUMP: {
+    title: "WHALE DUMP",
+    body: "On-chain alert: 8,200 BTC moved to exchange. Historic dump incoming.",
+    urgency: 'CRITICAL',
+    isFake: false,
+    duration: 0,
+  },
+  BRIDGE_GAS_WAR: {
+    title: "GAS WAR",
+    body: "Cross-chain bridge congested. Gas fees 10x normal. Transactions may fail.",
+    urgency: 'HIGH',
+    isFake: false,
+    duration: 30000,
+  },
+  BRIDGE_TX_HUNG: {
+    title: "BRIDGE STUCK",
+    body: "Your cross-chain transaction is pending. Funds locked. ETA: unknown.",
+    urgency: 'HIGH',
+    isFake: false,
+    duration: 0,
+  },
+  SIMULTANEOUS_RUG_AND_10X: {
+    title: "SPLIT DECISION",
+    body: "WIF just rugged. BONK just 10x'd. You can't be in both. What do you do?",
+    urgency: 'CRITICAL',
+    isFake: false,
+    duration: 20000,
+  },
+  MULTI_CHAIN_VOLATILITY_STORM: {
+    title: "STORM WARNING",
+    body: "All three chains showing extreme volatility simultaneously. This is systemic.",
+    urgency: 'CRITICAL',
+    isFake: false,
+    duration: 0,
+  },
+  FAKE_BRIDGE_EXPLOIT_ALERT: {
+    title: "BRIDGE EXPLOIT ALERT",
+    body: "URGENT: Cross-chain bridge exploit rumor spreading. Unverified. Do not panic.",
+    urgency: 'CRITICAL',
+    isFake: true,
+    duration: 15000,
+  },
+  EXCHANGE_HALT_WITHDRAWALS: {
+    title: "WITHDRAWAL HALT",
+    body: "Exchange has suspended all withdrawals. Official statement pending. Unknown cause.",
+    urgency: 'CRITICAL',
+    isFake: false,
+    duration: 0,
+  },
+  STABLECOIN_DEPEG: {
+    title: "DEPEG DETECTED",
+    body: "USDC trading at $0.73 on secondary markets. Circle has paused redemptions.",
+    urgency: 'CRITICAL',
+    isFake: false,
+    duration: 0,
+  },
+  CASCADE_LIQUIDATIONS: {
+    title: "CASCADE EVENT",
+    body: "$2.4B liquidated in last 4 minutes. Forced sellers amplifying moves. Danger.",
+    urgency: 'CRITICAL',
+    isFake: false,
+    duration: 0,
+  },
+  PRICE_FEED_FREEZE: {
+    title: "FEED UNAVAILABLE",
+    body: "Price oracle offline. Data frozen. Your positions are still open and moving.",
+    urgency: 'CRITICAL',
+    isFake: false,
+    duration: 0,
+  },
+  COMMS_BLACKOUT: {
+    title: "COMMS BLACKOUT",
+    body: "Market data feeds unreachable. Trading blind for ~40 seconds. Positions open.",
+    urgency: 'CRITICAL',
+    isFake: false,
+    duration: 0,
+  },
+  FAKE_EXPLOIT: {
+    title: "PROTOCOL EXPLOIT",
+    body: "SECURITY ALERT: $340M drained from lending protocol. Funds at risk. Evacuate.",
+    urgency: 'CRITICAL',
+    isFake: true,
+    duration: 12000,
+  },
+  FUD_WAVE: {
+    title: "FUD WAVE",
+    body: "Coordinated FUD attack. Multiple assets targeted. Panic selling beginning.",
+    urgency: 'HIGH',
+    isFake: false,
+    duration: 20000,
+  },
+  FAKE_RECOVERY_ALL: {
+    title: "RECOVERY SIGNAL",
+    body: "All assets rebounding. Analysts calling the bottom. Volume confirming.",
+    urgency: 'MEDIUM',
+    isFake: true,
+    duration: 20000,
+  },
+  SECOND_WAVE_DUMP: {
+    title: "SECOND WAVE",
+    body: "The recovery was a trap. Second wave selling has begun. Worse than the first.",
+    urgency: 'CRITICAL',
+    isFake: false,
+    duration: 0,
+  },
+};
+
+export const EMOTIONAL_TRADE_MESSAGES = [
+  "Your cortisol is costing you sats.",
+  "Fear is a fee. You just paid it.",
+  "The market didn't do that. You did.",
+  "Emotional execution: slippage applied.",
+  "You traded with your amygdala, not your thesis.",
+  "Heart rate detected. Fill quality: degraded.",
+  "Panic is a market maker's best friend.",
+  "Your nervous system just became someone else's alpha.",
+];
